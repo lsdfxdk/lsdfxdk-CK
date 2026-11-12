@@ -1,3 +1,5 @@
+#猫佬注册直播
+DOMAIN-SUFFIX,live.catvod.com
 # CF直连
 DOMAIN-SUFFIX,cloudflare.com
 DOMAIN-KEYWORD,cloudflare
