@@ -1,0 +1,309 @@
+proxy-providers:
+
+  CM-dsl-CP优选:
+    url: "https://dslcm.wsdsl.cc.cd/sub?token=1dfb06f1f158ca25127002abd83bac7e&clash"
+    type: http
+    interval: 864000
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    proxy: 📥 订阅更新
+    
+  CM-fh-乌鸦优选:
+    url: "https://fhcm.wjfh.de5.net/sub?token=00f0a4eda2656101a0c83735260b2426&clash"
+    type: http
+    interval: 864000
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    proxy: 📥 订阅更新
+
+  #fh-cm-周润发订阅:
+    #url: "https://fhcm.wjfh.kdns.fr/sub?token=a30dea2ad3ee5a03ad2319b462961ee7"
+    type: http
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    proxy: 📥 订阅更新
+
+proxies:
+  - {name: 直连, type: direct}
+  - {name: 拒绝, type: reject}
+
+mixed-port: 7890
+allow-lan: true
+bind-address: "*"
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+log-level: warning
+global-client-fingerprint: chrome
+keep-alive-idle: 600
+keep-alive-interval: 15
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  respect-rules: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 28.0.0.1/8
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+    - "rule-set:fakeipfilter_domain"
+  cache-algorithm: arc
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+
+tun:
+  enable: true
+  stack: mixed
+  dns-hijack:
+    - any:53
+    - tcp://any:53
+  auto-route: false
+  auto-redirect: false
+  auto-detect-interface: false
+
+rule-anchor:
+  ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
+  domain: &domain {type: http, interval: 86400, behavior: domain, format: mrs}
+  classical: &classical {type: http, interval: 86400, behavior: classical, format: text}
+
+rule-providers:
+  TEST_Domain: {<<: *classical, url: "https://gh-proxy.com/raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Check.list"}
+  speedtest_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/ookla-speedtest.mrs"}
+  fakeipfilter_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/wwqgtxx/clash-rules/release/fakeip-filter.mrs"}
+  private_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"}
+  private_ip: {<<: *ip, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"}
+  ai: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"}
+  youtube_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs"}
+  google_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"}
+  google_ip: {<<: *ip, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs"}
+  github_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"}
+  telegram_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs"}
+  telegram_ip: {<<: *ip, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs"}
+  netflix_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs"}
+  netflix_ip: {<<: *ip, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs"}
+  paypal_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.mrs"}
+  onedrive_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/onedrive.mrs"}
+  microsoft_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"}
+  apple_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"}
+  apple_ip: {<<: *ip, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geoip/apple.mrs"}
+  tiktok_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs"}
+  geolocation-!cn: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
+  cn_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
+  cn_ip: {<<: *ip, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"}
+#七尺宇维护的域名列表
+  #proxylite: {<<: *classical,  url: "https://gh-proxy.com/raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/proxy.list"}
+#我自己维护的域名列表,可随时添加域名。
+  #阻断的域名列表
+  reject_domain: {<<: *classical,  url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/main/list/reject.list"}
+  #直连的域名列表
+  direct_domain: {<<: *classical, url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/refs/heads/main/list/direct.list"}
+  #优先代理的域名列表，单独匹配👨‍💻 冬哥代理策略组
+  fxdproxy_domain: {<<: *classical, url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/refs/heads/main/list/fxdproxy.list"}
+
+rules:
+  #安全拦截 (手动维护)
+  - RULE-SET,reject_domain,⛔ 拒绝
+
+  #特殊直连（手动维护）
+  - RULE-SET,direct_domain,直连
+
+  #内网直连
+  - RULE-SET,private_domain,直连
+  - RULE-SET,private_ip,直连,no-resolve
+
+  #测试专用 (方便调试)
+  - RULE-SET,TEST_Domain,📊 测试
+  - RULE-SET,speedtest_domain,📊 测试
+
+  #特定代理服务
+  #- RULE-SET,proxylite,🚀 默认代理，作者不维护了，我自己维护，我放在了fxdproxy_domain，验证后可删除
+  - RULE-SET,fxdproxy_domain,👨‍💻 冬哥代理  #包含了copilot系列域名和原作者的proxylite
+  #- DOMAIN-KEYWORD,copilot,👨‍💻 冬哥代理 #域名关键字，我把这行放在fxdproxy_domain里面，验证后可删除
+  - RULE-SET,ai,🤖 ChatGPT
+  - RULE-SET,github_domain,👨🏿‍💻 GitHub
+  - RULE-SET,youtube_domain,📹 YouTube
+  - RULE-SET,google_domain,🍀 Google
+  - RULE-SET,google_ip,🍀 Google,no-resolve
+  - RULE-SET,telegram_domain,📲 Telegram
+  - RULE-SET,telegram_ip,📲 Telegram,no-resolve
+  - RULE-SET,onedrive_domain,🚀 默认代理
+  - RULE-SET,tiktok_domain,🚀 默认代理
+  - RULE-SET,netflix_domain,🚀 默认代理
+  - RULE-SET,netflix_ip,🚀 默认代理,no-resolve
+  - RULE-SET,paypal_domain,🚀 默认代理
+
+  #通用直连服务 (排在特定代理之后,兜底微软/苹果的其他服务)
+  - RULE-SET,apple_domain,直连
+  - RULE-SET,apple_ip,直连,no-resolve
+  - RULE-SET,microsoft_domain,直连
+  - RULE-SET,cn_domain,直连
+  - RULE-SET,cn_ip,直连,no-resolve
+
+  #国外地理定位兜底 (捕获剩余国外流量)
+  - RULE-SET,geolocation-!cn,🌍 国外流量
+
+  #最终漏网之鱼
+  - MATCH,🐟 漏网之鱼
+
+proxy-groups:
+
+#策略组
+#默认链接置顶
+  - name: 🚀 默认代理
+    type: select
+    proxies:
+      - 🌐 全部手动
+      - ♻️ 全部自动
+      - 🇭🇰 香港自动
+      - 🌏 亚洲自动
+      - 🇺🇸 美国自动
+      - 🏦 电信自动
+      - ❓ 其他自动
+      - ⚡ 测速自动
+      - 直连
+
+#节点组
+  - name: 🌐 全部手动
+    type: select
+    include-all: true
+    filter: "^((?!(直连|拒绝)).)*$"
+
+  - name: ♻️ 全部自动
+    type: url-test
+    include-all: true
+    interval: 300
+    tolerance: 50
+    filter: "^((?!(直连|拒绝)).)*$"
+
+  - name: 🇭🇰 香港自动
+    type: url-test
+    include-all: true
+    interval: 300
+    tolerance: 50
+    filter: "(?=.*(广港|香港|HK|Hong Kong|HongKong)).*$"
+
+  - name: 🌏 亚洲自动
+    type: url-test
+    include-all: true
+    interval: 300
+    tolerance: 50
+    filter: "(?=.*(广台|台湾|台灣|高雄|台北|桃源|TW|Tai Wan|🇹🇼|🇨🇳|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan|广新|新加坡|SG|坡|狮城|🇸🇬|Singapore|广韩|韩国|韓國|KR|首尔|春川|🇰🇷|Korea)).*$"
+
+  - name: 🇺🇸 美国自动
+    type: url-test
+    include-all: true
+    interval: 300
+    tolerance: 50
+    filter: "(?=.*(广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|freelos|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
+
+  - name: 🏦 电信自动
+    type: url-test
+    include-all: true
+    interval: 300
+    tolerance: 50
+    filter: "(?=.*(电信|telecom|Telecom|CT|China Telecom|中国电信)).*$"
+
+  - name: ❓ 其他自动
+    type: url-test
+    include-all: true
+    interval: 300
+    tolerance: 50
+    filter: "^((?!(直连|拒绝|广港|香港|HK|Hong Kong|HongKong|广台|台湾|台灣|高雄|台北|桃源|TW|Tai Wan|🇹🇼|🇨🇳|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan|广新|新加坡|SG|坡|狮城|🇸🇬|Singapore|广韩|韩国|韓國|KR|首尔|春川|🇰🇷|Korea|广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|freelos|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States|电信|telecom|Telecom|CT|China Telecom|中国电信)).)*$"
+
+  - name: ⚡ 测速自动
+    type: url-test
+    include-all: true
+    interval: 300
+    tolerance: 50
+    filter: ".*测速.*|.*[0-9]+\\.[0-9]+[KMGT]?B\\/s.*|.*[0-9]+\\.[0-9]+[KMGT]?bps.*|.*speedtest.*|.*speed_test.*|.*speed test.*"
+
+#业务组
+  - name: ⛔ 拒绝
+    type: select
+    proxies:
+      - 🚀 默认代理
+      - 🌐 全部手动
+      - ♻️ 全部自动
+      - 🇭🇰 香港自动
+      - 🌏 亚洲自动
+      - 🇺🇸 美国自动
+      - 🏦 电信自动
+      - ❓ 其他自动
+      - ⚡ 测速自动
+      - 拒绝
+      - 直连
+
+  - name: 📊 测试
+    type: select
+    proxies:
+      - 🚀 默认代理
+      - 🌐 全部手动
+      - ♻️ 全部自动
+      - 🇭🇰 香港自动
+      - 🌏 亚洲自动
+      - 🇺🇸 美国自动
+      - 🏦 电信自动
+      - ❓ 其他自动
+      - ⚡ 测速自动
+      - 直连
+
+  - name: 👨‍💻 冬哥代理 
+    type: select
+    proxies:
+      - 🚀 默认代理
+      - 🌐 全部手动
+      - ♻️ 全部自动
+      - 🇭🇰 香港自动
+      - 🌏 亚洲自动
+      - 🇺🇸 美国自动
+      - 🏦 电信自动
+      - ❓ 其他自动
+      - ⚡ 测速自动
+      - 直连
+
+  - name: 🤖 ChatGPT
+    type: select
+    proxies:
+      - 🚀 默认代理
+      - 🌐 全部手动
+      - ♻️ 全部自动
+      - 🇭🇰 香港自动
+      - 🌏 亚洲自动
+      - 🇺🇸 美国自动
+      - 🏦 电信自动
+      - ❓ 其他自动
+      - ⚡ 测速自动
+      - 直连
+
+  - name: 📹 YouTube
+    type: select
+    proxies:
+      - 🚀 默认代理
+      - 🌐 全部手动
+      - ♻️ 全部自动
+      - 🇭🇰 香港自动
+      - 🌏 亚洲自动
+      - 🇺🇸 美国自动
+      - 🏦 电信自动
+      - ❓ 其他自动
+      - ⚡ 测速自动
+      - 直连
