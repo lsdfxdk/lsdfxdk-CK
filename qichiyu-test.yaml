@@ -20,16 +20,6 @@ proxy-providers:
       interval: 300
     proxy: 📥 订阅更新
 
-  #fh-cm-周润发订阅:
-    #url: "https://fhcm.wjfh.kdns.fr/sub?token=a30dea2ad3ee5a03ad2319b462961ee7"
-    type: http
-    interval: 86400
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-    proxy: 📥 订阅更新
-
 proxies:
   - {name: 直连, type: direct}
   - {name: 拒绝, type: reject}
