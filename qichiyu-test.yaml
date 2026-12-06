@@ -4,31 +4,21 @@ proxy-providers:
     url: "https://dslcm.wsdsl.cc.cd/sub?token=1dfb06f1f158ca25127002abd83bac7e&clash"
     type: http
     interval: 864000
+    download-proxy: 直连
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 300
-    proxy: 📥 订阅更新
-    
+
   CM-fh-乌鸦优选:
     url: "https://fhcm.wjfh.de5.net/sub?token=00f0a4eda2656101a0c83735260b2426&clash"
     type: http
     interval: 864000
+    download-proxy: 直连
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 300
-    proxy: 📥 订阅更新
-
-  #fh-cm-周润发订阅:
-    #url: "https://fhcm.wjfh.kdns.fr/sub?token=a30dea2ad3ee5a03ad2319b462961ee7"
-    type: http
-    interval: 86400
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-    proxy: 📥 订阅更新
 
 proxies:
   - {name: 直连, type: direct}
@@ -71,7 +61,7 @@ dns:
     - https://doh.pub/dns-query
 
 tun:
-  enable: true
+  enable: false
   stack: mixed
   dns-hijack:
     - any:53
@@ -109,9 +99,7 @@ rule-providers:
   geolocation-!cn: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
   cn_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
   cn_ip: {<<: *ip, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"}
-#七尺宇维护的域名列表
-  #proxylite: {<<: *classical,  url: "https://gh-proxy.com/raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/proxy.list"}
-#我自己维护的域名列表,可随时添加域名。
+#我自己维护的域名列表,可随时增删域名
   #阻断的域名列表
   reject_domain: {<<: *classical,  url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/main/list/reject.list"}
   #直连的域名列表
@@ -135,9 +123,7 @@ rules:
   - RULE-SET,speedtest_domain,📊 测试
 
   #特定代理服务
-  #- RULE-SET,proxylite,🚀 默认代理，作者不维护了，我自己维护，我放在了fxdproxy_domain，验证后可删除
   - RULE-SET,fxdproxy_domain,👨‍💻 冬哥代理  #包含了copilot系列域名和原作者的proxylite
-  #- DOMAIN-KEYWORD,copilot,👨‍💻 冬哥代理 #域名关键字，我把这行放在fxdproxy_domain里面，验证后可删除
   - RULE-SET,ai,🤖 ChatGPT
   - RULE-SET,github_domain,👨🏿‍💻 GitHub
   - RULE-SET,youtube_domain,📹 YouTube
@@ -349,14 +335,6 @@ proxy-groups:
       - ❓ 其他自动
       - ⚡ 测速自动
       - 直连
-
-  - name: 📥 订阅更新
-    type: fallback
-    interval: 300
-    lazy: false
-    proxies:
-      - 直连
-      - ♻️ 全部自动
 
   - name: 🌍 国外流量
     type: select
