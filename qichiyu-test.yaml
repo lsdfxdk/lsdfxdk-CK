@@ -3,6 +3,8 @@ proxy-providers:
   CM-dsl-CP优选:
     url: "https://dslcm.wsdsl.cc.cd/sub?token=1dfb06f1f158ca25127002abd83bac7e&clash"
     type: http
+    override:
+      client-fingerprint: chrome
     interval: 0
     download-proxy: 直连
     health-check:
@@ -13,6 +15,8 @@ proxy-providers:
   CM-fh-乌鸦优选:
     url: "https://fhcm.wjfh.de5.net/sub?token=00f0a4eda2656101a0c83735260b2426&clash"
     type: http
+    override:
+      client-fingerprint: chrome
     interval: 0
     download-proxy: 直连
     health-check:
@@ -31,7 +35,7 @@ ipv6: false
 unified-delay: true
 tcp-concurrent: true
 log-level: warning
-global-client-fingerprint: chrome
+#global-client-fingerprint: chrome
 keep-alive-idle: 600
 keep-alive-interval: 15
 
