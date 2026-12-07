@@ -6,7 +6,7 @@ proxy-providers:
     override:
       client-fingerprint: chrome
     interval: 0
-    download-proxy: 直连
+    download-proxy: DIRECT
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -18,7 +18,7 @@ proxy-providers:
     override:
       client-fingerprint: chrome
     interval: 0
-    download-proxy: 直连
+    download-proxy: DIRECT
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -49,10 +49,16 @@ dns:
   ipv6: false
   respect-rules: true
   enhanced-mode: fake-ip
-  fake-ip-range: 28.0.0.1/8
+  fake-ip-range: 28.0.0.0/8
   fake-ip-filter-mode: blacklist
   fake-ip-filter:
     - "rule-set:fakeipfilter_domain"
+    - "+.localhost"
+    - "+.local"
+    - "+.lan"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "time.windows.com"
   cache-algorithm: arc
   default-nameserver:
     - 223.5.5.5
@@ -100,12 +106,12 @@ rule-providers:
   apple_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"}
   apple_ip: {<<: *ip, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geoip/apple.mrs"}
   tiktok_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs"}
-  geolocation-!cn: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
+  "geolocation-!cn": {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
   cn_domain: {<<: *domain, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
   cn_ip: {<<: *ip, url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"}
   # 我自己维护的域名列表,可随时增删域名
   # 阻断的域名列表
-  reject_domain: {<<: *classical, url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/main/list/reject.list"}
+  reject_domain: {<<: *classical, url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/refs/heads/main/list/reject.list"}
   # 直连的域名列表
   direct_domain: {<<: *classical, url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/refs/heads/main/list/direct.list"}
   # 优先代理的域名列表，单独匹配👨‍💻 冬哥代理策略组
@@ -177,6 +183,7 @@ proxy-groups:
 
   - name: ♻️ 全部自动
     type: url-test
+    url: http://www.gstatic.com/generate_204
     include-all: true
     interval: 300
     tolerance: 50
@@ -184,31 +191,35 @@ proxy-groups:
 
   - name: 🌏 非美自动
     type: url-test
+    url: http://www.gstatic.com/generate_204
     include-all: true
     interval: 300
     tolerance: 50
-    filter: "^((?!(直连|拒绝|广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|freelos|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$"
+    filter: "(?i)^((?!(直连|拒绝|广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|fremont|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$"
 
   - name: 🇺🇸 美国自动
     type: url-test
+    url: http://www.gstatic.com/generate_204
     include-all: true
     interval: 300
     tolerance: 50
-    filter: "(?=.*(广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|freelos|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
+    filter: "(?i)(?=.*(广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|fremont|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
 
   - name: 🌏 非美均衡
     type: load-balance
+    url: http://www.gstatic.com/generate_204
     strategy: consistent-hashing
     include-all: true
     interval: 300
-    filter: "^((?!(直连|拒绝|广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|freelos|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$"
+    filter: "(?i)^((?!(直连|拒绝|广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|fremont|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$"
 
   - name: 🇺🇸 美国均衡
     type: load-balance
+    url: http://www.gstatic.com/generate_204
     strategy: consistent-hashing
     include-all: true
     interval: 300
-    filter: "(?=.*(广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|freelos|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
+    filter: "(?i)(?=.*(广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|fremont|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
 
   # 业务组
   - name: ⛔ 拒绝
