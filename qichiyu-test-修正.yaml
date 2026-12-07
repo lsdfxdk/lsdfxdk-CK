@@ -49,7 +49,7 @@ dns:
   ipv6: false
   respect-rules: true
   enhanced-mode: fake-ip
-  fake-ip-range: 28.0.0.0/8
+  fake-ip-range: 198.18.0.1/16
   fake-ip-filter-mode: blacklist
   fake-ip-filter:
     - "rule-set:fakeipfilter_domain"
@@ -179,7 +179,7 @@ proxy-groups:
   - name: 🌐 全部手动
     type: select
     include-all: true
-    filter: "^((?!(直连|拒绝)).)*$"
+    exclude-filter: '直连|拒绝'
 
   - name: ♻️ 全部自动
     type: url-test
@@ -187,7 +187,7 @@ proxy-groups:
     include-all: true
     interval: 300
     tolerance: 50
-    filter: "^((?!(直连|拒绝)).)*$"
+    exclude-filter: '直连|拒绝'
 
   - name: 🌏 非美自动
     type: url-test
@@ -195,7 +195,7 @@ proxy-groups:
     include-all: true
     interval: 300
     tolerance: 50
-    filter: "(?i)^((?!(直连|拒绝|广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|fremont|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$"
+    exclude-filter: '(?i)(直连|拒绝|广美|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒冈|凤凰城|费利蒙|fremont|圣何塞|圣克拉拉|西雅图|芝加哥|\bUSA?\b|🇺🇸|United States)'
 
   - name: 🇺🇸 美国自动
     type: url-test
@@ -203,7 +203,7 @@ proxy-groups:
     include-all: true
     interval: 300
     tolerance: 50
-    filter: "(?i)(?=.*(广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|fremont|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
+    filter: '(?i)(广美|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒冈|凤凰城|费利蒙|fremont|圣何塞|圣克拉拉|西雅图|芝加哥|\bUSA?\b|🇺🇸|United States)'
 
   - name: 🌏 非美均衡
     type: load-balance
@@ -211,7 +211,7 @@ proxy-groups:
     strategy: consistent-hashing
     include-all: true
     interval: 300
-    filter: "(?i)^((?!(直连|拒绝|广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|fremont|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$"
+    exclude-filter: '(?i)(直连|拒绝|广美|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒冈|凤凰城|费利蒙|fremont|圣何塞|圣克拉拉|西雅图|芝加哥|\bUSA?\b|🇺🇸|United States)'
 
   - name: 🇺🇸 美国均衡
     type: load-balance
@@ -219,7 +219,7 @@ proxy-groups:
     strategy: consistent-hashing
     include-all: true
     interval: 300
-    filter: "(?i)(?=.*(广美|US|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒|凤凰城|费利蒙|fremont|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
+    filter: '(?i)(广美|美国|纽约|波特兰|达拉斯|洛杉矶|俄勒冈|凤凰城|费利蒙|fremont|圣何塞|圣克拉拉|西雅图|芝加哥|\bUSA?\b|🇺🇸|United States)'
 
   # 业务组
   - name: ⛔ 拒绝
