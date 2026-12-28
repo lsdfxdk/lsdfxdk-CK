@@ -112,8 +112,8 @@ rule-providers:
   # 我自己维护的域名列表,可随时增删域名
   # 阻断的域名列表
   reject_domain: {<<: *classical, url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/refs/heads/main/list/reject.list"}
-  # 直连的域名列表
-  direct_domain: {<<: *classical, url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/refs/heads/main/list/direct.list"}
+  # 直连的域名列表（改走 raw 直连，避免 gh-proxy 缓存导致改动延迟生效）
+  direct_domain: {<<: *classical, url: "https://raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/refs/heads/main/list/direct.list"}
   # 优先代理的域名列表，单独匹配👨‍💻 冬哥代理策略组
   fxdproxy_domain: {<<: *classical, url: "https://gh-proxy.com/raw.githubusercontent.com/lsdfxdk/lsdfxdk-CK/refs/heads/main/list/fxdproxy.list"}
 
@@ -156,6 +156,10 @@ rules:
 
   # 国外地理定位兜底 (捕获剩余国外流量)
   - RULE-SET,geolocation-!cn,🌍 国外流量
+
+  # 小盒子裸 IP 直连（CloudflareST 本地优选测速用）
+  # 位置在 MATCH 之前：带域名的请求已被上面规则截走，只有无域名的裸 IP 连接才会落到这里
+  - SRC-IP-CIDR,192.168.31.2/32,直连
 
   # 最终漏网之鱼
   - MATCH,🐟 漏网之鱼
@@ -342,4 +346,3 @@ proxy-groups:
       - 🌏 非美均衡
       - 🇺🇸 美国均衡
       - 直连
-      
