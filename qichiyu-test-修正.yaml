@@ -1,7 +1,7 @@
 proxy-providers:
 
   CM-dsl-13库:
-    url: "http://192.168.31.2:8099/sub/dsl731128"
+    url: "https://dslcm.wsdsl.cc.cd/sub?token=1dfb06f1f158ca25127002abd83bac7e&clash"
     type: http
     override:
       client-fingerprint: chrome
@@ -13,7 +13,7 @@ proxy-providers:
       interval: 300
 
   CM-fh-56库:
-    url: "http://192.168.31.2:8099/sub/fh731128"
+    url: "https://fhcm.wjfh.de5.net/sub?token=00f0a4eda2656101a0c83735260b2426&clash"
     type: http
     override:
       client-fingerprint: chrome
